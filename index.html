@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jednoduchý průvodce výživou, kalkulačka kalorií a přehled makroživin.">
+  <title>FitMakro | Kalkulačka kalorií a průvodce výživou</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Fit<span>Makro</span></a>
+
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-list">
+          <li><a href="index.html" class="active">Úvod a kalkulačka</a></li>
+          <li><a href="kontakt.html">Časté dotazy a kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div id="user-area" class="user-area"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="profile-panel" class="card profile-panel" aria-labelledby="profile-heading" hidden>
+      <div class="profile-panel-header">
+        <div>
+          <h2 id="profile-heading">Uživatelský profil</h2>
+          <p class="muted">Zadejte přezdívku a vyberte si avatar nebo nahrajte vlastní obrázek.</p>
+        </div>
+        <button type="button" id="close-profile" class="btn btn-secondary">Zavřít</button>
+      </div>
+
+      <form id="profile-form" novalidate>
+        <div class="profile-grid">
+          <div>
+            <div class="form-group">
+              <label for="profile-name">Přezdívka *</label>
+              <input type="text" id="profile-name" name="profileName" placeholder="Např. Almat" maxlength="24" required>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-email">E-mail (volitelné)</label>
+              <input type="email" id="profile-email" name="profileEmail" placeholder="uzivatel@email.cz">
+            </div>
+
+            <div class="form-group">
+              <label for="avatar-upload">Nahrát vlastní avatar (JPG, PNG, WebP)</label>
+              <input type="file" id="avatar-upload" accept="image/png, image/jpeg, image/webp">
+            </div>
+          </div>
+
+          <div>
+            <p class="avatar-label">Nebo vyberte přednastavený avatar:</p>
+            <div class="avatar-presets" id="avatar-presets">
+              <button type="button" class="avatar-choice active" data-preset="0" aria-label="Avatar 1"></button>
+              <button type="button" class="avatar-choice" data-preset="1" aria-label="Avatar 2"></button>
+              <button type="button" class="avatar-choice" data-preset="2" aria-label="Avatar 3"></button>
+              <button type="button" class="avatar-choice" data-preset="3" aria-label="Avatar 4"></button>
+            </div>
+
+            <div class="avatar-preview-box">
+              <img id="avatar-preview" alt="Náhled avataru" width="64" height="64">
+              <span id="preview-name">Náhled profilu</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="profile-error" class="error-msg" role="alert" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Uložit profil</button>
+          <button type="button" id="logout-btn" class="btn btn-secondary" hidden>Odhlásit se</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="hero">
+      <p id="welcome-banner" class="welcome-banner" hidden></p>
+      <h1>Zdravý jídelníček jednoduše a přehledně</h1>
+      <p>
+        Správný poměr bílkovin, sacharidů a tuků je základem pro nabírání svalové hmoty,
+        redukci hmotnosti i dostatek energie během dne. Spočítejte si svůj denní příjem během pár sekund.
+      </p>
+    </section>
+
+    <section class="grid-3" aria-label="Základní makroživiny">
+      <article class="card">
+        <h2>Bílkoviny (Proteiny)</h2>
+        <p class="badge">4 kcal / 1 g</p>
+        <p>Základní stavební látka pro svaly a regeneraci. Najdete je v kuřecím mase, vejcích, tvarohu nebo luštěninách.</p>
+      </article>
+
+      <article class="card">
+        <h2>Sacharidy</h2>
+        <p class="badge">4 kcal / 1 g</p>
+        <p>Hlavní zdroj energie pro mozek i fyzický výkon. Ideální jsou komplexní zdroje: rýže, ovesné vločky, brambory a těstoviny.</p>
+      </article>
+
+      <article class="card">
+        <h2>Tuky (Lipidy)</h2>
+        <p class="badge">9 kcal / 1 g</p>
+        <p>Důležité pro hormonální rovnováhu a vstřebávání vitamínů. Vhodné jsou ořechy, olivový olej, avokádo a ryby.</p>
+      </article>
+    </section>
+
+    <section class="card calculator-section" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Kalkulačka denního příjmu kalorií a maker</h2>
+      <p class="muted">Vyplňte své údaje pro orientační výpočet podle rovnice Mifflin-St Jeor.</p>
+
+      <form id="calorie-form" class="calc-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="gender">Pohlaví</label>
+            <select id="gender" name="gender">
+              <option value="male">Muž</option>
+              <option value="female">Žena</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="age">Věk (roky)</label>
+            <input type="number" id="age" name="age" min="14" max="100" value="20" required>
+          </div>
+
+          <div class="form-group">
+            <label for="weight">Hmotnost (kg)</label>
+            <input type="number" id="weight" name="weight" min="35" max="250" value="65" required>
+          </div>
+
+          <div class="form-group">
+            <label for="height">Výška (cm)</label>
+            <input type="number" id="height" name="height" min="120" max="230" value="178" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="activity">Úroveň aktivity</label>
+            <select id="activity" name="activity">
+              <option value="1.2">Sedavé zaměstnání / minimum pohybu</option>
+              <option value="1.375">Lehká aktivita (1–3× týdně sport)</option>
+              <option value="1.55" selected>Střední aktivita (3–5× týdně trénink)</option>
+              <option value="1.725">Vysoká aktivita (fyzická práce / denní sport)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="goal">Cíl</label>
+            <select id="goal" name="goal">
+              <option value="-400">Redukce hmotnosti (-400 kcal)</option>
+              <option value="0">Udržení aktuální váhy</option>
+              <option value="400" selected>Nabírání svalové hmoty (+400 kcal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Spočítat příjem</button>
+          <button type="button" id="reset-calc" class="btn btn-secondary">Vymazat uložené</button>
+        </div>
+        <p id="calc-error" class="error-msg" role="alert" aria-live="polite"></p>
+      </form>
+
+      <div id="calc-result" class="result-box" hidden>
+        <h3>Váš doporučený denní příjem</h3>
+        <div class="result-grid">
+          <div class="stat">
+            <span class="stat-value" id="res-kcal">0</span>
+            <span class="stat-label">kcal / den</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="res-protein">0 g</span>
+            <span class="stat-label">Bílkoviny</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="res-carbs">0 g</span>
+            <span class="stat-label">Sacharidy</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="res-fat">0 g</span>
+            <span class="stat-label">Tuky</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="food-heading">
+      <div class="table-header">
+        <h2 id="food-heading">Tabulka vybraných potravin (na 100 g)</h2>
+        <div class="search-box">
+          <label for="food-search" class="sr-only">Hledat potravinu</label>
+          <input type="search" id="food-search" placeholder="Filtrovat potravinu (např. rýže, vejce)...">
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="food-table">
+          <thead>
+            <tr>
+              <th>Potravina</th>
+              <th>Energie (kcal)</th>
+              <th>Bílkoviny (g)</th>
+              <th>Sacharidy (g)</th>
+              <th>Tuky (g)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kuřecí prsa (syrová)</td>
+              <td>110</td>
+              <td>23,1</td>
+              <td>0,0</td>
+              <td>1,2</td>
+            </tr>
+            <tr>
+              <td>Rýže basmati (suchá)</td>
+              <td>350</td>
+              <td>7,5</td>
+              <td>78,0</td>
+              <td>0,6</td>
+            </tr>
+            <tr>
+              <td>Tvaroh polotučný</td>
+              <td>105</td>
+              <td>12,0</td>
+              <td>4,0</td>
+              <td>4,2</td>
+            </tr>
+            <tr>
+              <td>Vejce slepičí</td>
+              <td>143</td>
+              <td>12,6</td>
+              <td>0,7</td>
+              <td>9,5</td>
+            </tr>
+            <tr>
+              <td>Ovesné vločky</td>
+              <td>375</td>
+              <td>13,0</td>
+              <td>60,0</td>
+              <td>7,0</td>
+            </tr>
+            <tr>
+              <td>Arašídové máslo</td>
+              <td>588</td>
+              <td>25,0</td>
+              <td>20,0</td>
+              <td>50,0</td>
+            </tr>
+            <tr>
+              <td>Banán</td>
+              <td>89</td>
+              <td>1,1</td>
+              <td>22,8</td>
+              <td>0,3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 FitMakro &mdash; Semestrální projekt ZIT (VŠB-TUO)</p>
+      <p id="countdown" class="countdown">Načítám odpočet...</p>
+    </div>
+  </footer>
+</body>
+</html>

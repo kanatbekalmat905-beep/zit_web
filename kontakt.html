@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Časté dotazy ke stravování a kontaktní formulář.">
+  <title>FitMakro | Časté dotazy a kontakt</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Fit<span>Makro</span></a>
+
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-list">
+          <li><a href="index.html">Úvod a kalkulačka</a></li>
+          <li><a href="kontakt.html" class="active">Časté dotazy a kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div id="user-area" class="user-area"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="profile-panel" class="card profile-panel" aria-labelledby="profile-heading" hidden>
+      <div class="profile-panel-header">
+        <div>
+          <h2 id="profile-heading">Uživatelský profil</h2>
+          <p class="muted">Zadejte přezdívku a vyberte si avatar nebo nahrajte vlastní obrázek.</p>
+        </div>
+        <button type="button" id="close-profile" class="btn btn-secondary">Zavřít</button>
+      </div>
+
+      <form id="profile-form" novalidate>
+        <div class="profile-grid">
+          <div>
+            <div class="form-group">
+              <label for="profile-name">Přezdívka *</label>
+              <input type="text" id="profile-name" name="profileName" placeholder="Např. Almat" maxlength="24" required>
+            </div>
+
+            <div class="form-group">
+              <label for="profile-email">E-mail (volitelné)</label>
+              <input type="email" id="profile-email" name="profileEmail" placeholder="uzivatel@email.cz">
+            </div>
+
+            <div class="form-group">
+              <label for="avatar-upload">Nahrát vlastní avatar (JPG, PNG, WebP)</label>
+              <input type="file" id="avatar-upload" accept="image/png, image/jpeg, image/webp">
+            </div>
+          </div>
+
+          <div>
+            <p class="avatar-label">Nebo vyberte přednastavený avatar:</p>
+            <div class="avatar-presets" id="avatar-presets">
+              <button type="button" class="avatar-choice active" data-preset="0" aria-label="Avatar 1"></button>
+              <button type="button" class="avatar-choice" data-preset="1" aria-label="Avatar 2"></button>
+              <button type="button" class="avatar-choice" data-preset="2" aria-label="Avatar 3"></button>
+              <button type="button" class="avatar-choice" data-preset="3" aria-label="Avatar 4"></button>
+            </div>
+
+            <div class="avatar-preview-box">
+              <img id="avatar-preview" alt="Náhled avataru" width="64" height="64">
+              <span id="preview-name">Náhled profilu</span>
+            </div>
+          </div>
+        </div>
+
+        <p id="profile-error" class="error-msg" role="alert" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Uložit profil</button>
+          <button type="button" id="logout-btn" class="btn btn-secondary" hidden>Odhlásit se</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="hero">
+      <h1>Časté dotazy a poradna</h1>
+      <p>Odpovědi na nejčastější otázky ohledně počítání kalorií a možnost zaslat vlastní dotaz.</p>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Časté otázky (FAQ)</h2>
+
+        <details open>
+          <summary>Kolik bílkovin bych měl denně přijmout?</summary>
+          <p>Pro aktivní sportovce a při nabírání svalové hmoty se obvykle doporučuje 1,6 až 2,2 g bílkovin na kilogram tělesné hmotnosti.</p>
+        </details>
+
+        <details>
+          <summary>Váží se potraviny v syrovém nebo vařeném stavu?</summary>
+          <p>Energetické hodnoty v tabulkách jsou téměř vždy uvedeny pro syrový stav. Rýže nebo těstoviny při vaření nasáknou vodu a změní svou hmotnost, nikoli však obsah kalorií.</p>
+        </details>
+
+        <details>
+          <summary>Jak rychle se projeví změna hmotnosti?</summary>
+          <p>Zdravé tempo hubnutí nebo nabírání je přibližně 0,25 až 0,5 kg za týden. Sledujte průměrnou váhu za celý týden, nikoli jednotlivé dny.</p>
+        </details>
+
+        <details>
+          <summary>Musím jíst 6× denně?</summary>
+          <p>Ne. Rozhodující je celkový denní příjem kalorií a makroživin. Zvolte si takový počet jídel (např. 3 až 5), který vyhovuje vašemu dennímu režimu.</p>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Napište nám dotaz</h2>
+        <p class="muted">Máte dotaz k jídelníčku nebo výpočtu? Vyplňte formulář níže.</p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Jméno a příjmení *</label>
+            <input type="text" id="name" name="name" placeholder="Jan Novák" required>
+            <small class="field-error" id="err-name"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mailová adresa *</label>
+            <input type="email" id="email" name="email" placeholder="jan.novak@email.cz" required>
+            <small class="field-error" id="err-email"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Téma dotazu</label>
+            <select id="topic" name="topic">
+              <option value="nabirani">Nabírání svalové hmoty</option>
+              <option value="redukce">Redukce hmotnosti</option>
+              <option value="jidelnicek">Sestavení jídelníčku</option>
+              <option value="jine">Jiné</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Zpráva (min. 15 znaků) *</label>
+            <textarea id="message" name="message" rows="4" placeholder="Popište svůj dotaz..." required></textarea>
+            <small class="field-error" id="err-message"></small>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent">Souhlasím se zpracováním údajů pro účely odpovědi *</label>
+          </div>
+          <small class="field-error" id="err-consent"></small>
+
+          <button type="submit" class="btn">Odeslat zprávu</button>
+          <div id="form-status" class="status-box" role="alert" aria-live="polite" hidden></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 FitMakro &mdash; Semestrální projekt ZIT (VŠB-TUO)</p>
+      <p id="countdown" class="countdown">Načítám odpočet...</p>
+    </div>
+  </footer>
+</body>
+</html>
